@@ -42,6 +42,18 @@ Log out and log back in to apply the changes.
 
 maccurves needs libinput 1.31 or newer (the version your distribution ships is detected automatically). After a system update that includes libinput, run the same command again.
 
+### Aurora (Fedora on Apple silicon)
+
+Aurora ships its own patched libinput. The same command detects it, downloads the patches that belong to your installed version and builds maccurves on top of them. If it cannot find or apply them, it stops without changing anything.
+
+Install the build dependencies first:
+
+```bash
+sudo dnf install meson git gcc libevdev-devel systemd-devel mtdev-devel libwacom-devel lua-devel
+```
+
+You get the pointer curve and scrolling from maccurves. On the built-in touchpad, palm rejection and "disable while typing" stay Aurora's.
+
 ## Adjusting the sensitivity
 
 You can change your cursor speed from your desktop's settings as usual.
@@ -49,6 +61,7 @@ You can change your cursor speed from your desktop's settings as usual.
 If scrolling feels too fast or too slow, you can adjust it by running:
 
 ```bash
+sudo mkdir -p /etc/libinput
 echo 0.082 | sudo tee /etc/libinput/macos-scroll-scale
 ```
 

@@ -23,6 +23,21 @@ estimate.
 If you remap keys with `keyd`, copy `quirks/60-keyd-internal-keyboard.quirks` to
 `/etc/libinput/local-overrides.quirks`. Without it libinput cannot see you typing.
 
+## Aurora
+
+Aurora's libinput has its own palm, thumb and typing rules for the built-in touchpads of Apple
+silicon laptops. `build.sh` reads the installed package version, finds the same version in
+[fedora-aurora](https://github.com/aurora-silicon/fedora-aurora), and applies the patches it names
+followed by `patches/libinput-macos-touchpad-accel-aurora.patch`. That patch differs from the
+normal one in two ways:
+
+- Where Aurora's rules are active, the maccurves palm rules are off, so `LIBINPUT_TOUCHPAD_PALM`
+  and the `LIBINPUT_PALM_*` settings have no effect there.
+- A thumb or palm already resting on the pad when you flick does not stop the glide. A new touch
+  still does.
+
+It was made against `1.33.1-1.aurora2`. A later Aurora release may need an updated patch.
+
 ## Limits
 
 - The reference is one Mac, a MacBook Air at the default slider position.

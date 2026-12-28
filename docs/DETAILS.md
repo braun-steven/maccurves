@@ -23,6 +23,13 @@ estimate.
 If you remap keys with `keyd`, copy `quirks/60-keyd-internal-keyboard.quirks` to
 `/etc/libinput/local-overrides.quirks`. Without it libinput cannot see you typing.
 
+## Modifier keys during a glide
+
+Apps on Linux cannot tell the momentum glide from fingers on the pad, so pressing Ctrl during a
+glide would zoom the page. The glide therefore stops when Ctrl, Shift, Alt, Meta or Caps Lock (often
+remapped to Ctrl) is pressed or released, on any keyboard. Other keys do not stop it, and neither
+does a modifier held from before the fingers lifted until the end of the glide.
+
 ## Aurora
 
 Aurora's libinput has its own palm, thumb and typing rules for the built-in touchpads of Apple

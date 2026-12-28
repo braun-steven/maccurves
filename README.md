@@ -10,7 +10,7 @@ maccurves brings the smooth scrolling, precise cursor movement and natural touch
 
 - **Precise cursor movement** — Easier to select text, click small buttons and move across the screen.
 - **Smooth scrolling** — Scroll slowly for precision or flick your fingers to quickly move through a page.
-- **Momentum scrolling** — Scrolling continues naturally after you lift your fingers. Touch the pad to stop it.
+- **Momentum scrolling** — Scrolling continues naturally after you lift your fingers. Touch the pad or press a modifier key such as Ctrl to stop it.
 - **Better palm rejection** — Keep using your touchpad while typing without accidental cursor movements on supported Apple touchpads.
 
 ## Compatibility
